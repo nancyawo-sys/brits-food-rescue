@@ -7,6 +7,12 @@ Brits Food Rescue AI connects hotels, restaurants and supermarkets in Nairobi wi
 **Author:** Nancy Awuor Ouma
 **Live prototype:** https://nancyawo-sys.github.io/brits-food-rescue/
 
+## Project links
+
+- **Live prototype:** https://nancyawo-sys.github.io/brits-food-rescue/
+- **System design document:** [Read the design document](https://docs.google.com/document/d/1CSjFE4s0biAKvMXb7OvaxAHmv0pbGzapR2sWTX7eBlQ/edit?usp=sharing)
+- **Pitch deck:** [View the slides](https://canva.link/89j1ptrwulbvelx)
+
 ## Project status
 
 This repository currently contains a **clickable front-end prototype** and the project documentation. The working platform has not been built yet.
