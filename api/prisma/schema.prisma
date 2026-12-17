@@ -1,15 +1,101 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+}
+
+enum Role {
+  BUSINESS
+  ORGANISATION
+  ADMIN
+}
+
+enum DonationStatus {
+  AWAITING_CHECK
+  REJECTED
+  OFFERED
+  ACCEPTED
+  COLLECTED
+  UNMATCHED
+}
+
+enum OfferStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  name         String
+  phone        String?
+  email        String        @unique
+  passwordHash String
+  role         Role
+  createdAt    DateTime      @default(now())
+  business     Business?
+  organisation Organisation?
+}
+
+model Business {
+  id        Int        @id @default(autoincrement())
+  userId    Int        @unique
+  user      User       @relation(fields: [userId], references: [id])
+  name      String
+  address   String
+  latitude  Float
+  longitude Float
+  donations Donation[]
+}
+
+model Organisation {
+  id               Int          @id @default(autoincrement())
+  userId           Int          @unique
+  user             User         @relation(fields: [userId], references: [id])
+  name             String
+  address          String
+  latitude         Float
+  longitude        Float
+  capacityPortions Int
+  hasTransport     Boolean      @default(false)
+  verified         Boolean      @default(false)
+  offers           Offer[]
+  collections      Collection[]
+}
+
+model Donation {
+  id          Int            @id @default(autoincrement())
+  businessId  Int
+  business    Business       @relation(fields: [businessId], references: [id])
+  description String
+  portions    Int
+  collectBy   DateTime
+  status      DonationStatus @default(AWAITING_CHECK)
+  createdAt   DateTime       @default(now())
+  offers      Offer[]
+  collection  Collection?
+}
+
+model Offer {
+  id             Int          @id @default(autoincrement())
+  donationId     Int
+  donation       Donation     @relation(fields: [donationId], references: [id])
+  organisationId Int
+  organisation   Organisation @relation(fields: [organisationId], references: [id])
+  score          Int
+  status         OfferStatus  @default(PENDING)
+  sentAt         DateTime     @default(now())
+}
+
+model Collection {
+  id                Int          @id @default(autoincrement())
+  donationId        Int          @unique
+  donation          Donation     @relation(fields: [donationId], references: [id])
+  organisationId    Int
+  organisation      Organisation @relation(fields: [organisationId], references: [id])
+  portionsCollected Int
+  collectedAt       DateTime     @default(now())
 }
