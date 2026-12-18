@@ -12,6 +12,8 @@ const common_1 = require("@nestjs/common");
 const observe_1 = require("@nestjs/observe");
 const app_controller_1 = require("./app.controller");
 const app_service_1 = require("./app.service");
+const prisma_module_1 = require("./prisma/prisma.module");
+const organisations_module_1 = require("./organisations/organisations.module");
 _a = (0, observe_1.createObserveModule)(), exports.ObserveModule = _a.ObserveModule, exports.ObserveInstrument = _a.ObserveInstrument;
 let AppModule = class AppModule {
 };
@@ -24,6 +26,8 @@ exports.AppModule = AppModule = __decorate([
                 appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
                 serviceId: 'api',
             }),
+            prisma_module_1.PrismaModule,
+            organisations_module_1.OrganisationsModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],
