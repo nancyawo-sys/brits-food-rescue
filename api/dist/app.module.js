@@ -15,6 +15,7 @@ const app_service_1 = require("./app.service");
 const prisma_module_1 = require("./prisma/prisma.module");
 const organisations_module_1 = require("./organisations/organisations.module");
 const donations_module_1 = require("./donations/donations.module");
+const offers_module_1 = require("./offers/offers.module");
 _a = (0, observe_1.createObserveModule)(), exports.ObserveModule = _a.ObserveModule, exports.ObserveInstrument = _a.ObserveInstrument;
 let AppModule = class AppModule {
 };
@@ -30,6 +31,7 @@ exports.AppModule = AppModule = __decorate([
             prisma_module_1.PrismaModule,
             organisations_module_1.OrganisationsModule,
             donations_module_1.DonationsModule,
+            offers_module_1.OffersModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],
