@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.DonationsService = void 0;
 const common_1 = require("@nestjs/common");
 const prisma_service_1 = require("../prisma/prisma.service");
+const matching_1 = require("../matching/matching");
 let DonationsService = class DonationsService {
     prisma;
     constructor(prisma) {
@@ -41,6 +42,66 @@ let DonationsService = class DonationsService {
         return this.prisma.donation.findMany({
             include: { business: true, offers: true },
             orderBy: { id: 'desc' },
+        });
+    }
+    async verify(id) {
+        const donation = await this.prisma.donation.findUnique({
+            where: { id },
+            include: { business: true },
+        });
+        if (!donation) {
+            throw new common_1.NotFoundException('Donation not found');
+        }
+        if (donation.status !== 'AWAITING_CHECK') {
+            throw new common_1.BadRequestException('Donation is not awaiting a safety check');
+        }
+        const orgs = await this.prisma.organisation.findMany({
+            where: { verified: true },
+        });
+        const hoursLeft = Math.max(0, (donation.collectBy.getTime() - Date.now()) / 3600000);
+        const ranked = (0, matching_1.rankOrganisations)({
+            portions: donation.portions,
+            hoursToCollect: hoursLeft,
+            latitude: donation.business.latitude,
+            longitude: donation.business.longitude,
+        }, orgs);
+        if (ranked.length === 0) {
+            return this.prisma.donation.update({
+                where: { id },
+                data: { status: 'UNMATCHED' },
+                include: { offers: true },
+            });
+        }
+        const top = ranked[0];
+        await this.prisma.$transaction([
+            this.prisma.offer.create({
+                data: {
+                    donationId: id,
+                    organisationId: top.organisationId,
+                    score: top.score,
+                },
+            }),
+            this.prisma.donation.update({
+                where: { id },
+                data: { status: 'OFFERED' },
+            }),
+        ]);
+        return this.prisma.donation.findUnique({
+            where: { id },
+            include: { offers: true },
+        });
+    }
+    async reject(id) {
+        const donation = await this.prisma.donation.findUnique({ where: { id } });
+        if (!donation) {
+            throw new common_1.NotFoundException('Donation not found');
+        }
+        if (donation.status !== 'AWAITING_CHECK') {
+            throw new common_1.BadRequestException('Donation is not awaiting a safety check');
+        }
+        return this.prisma.donation.update({
+            where: { id },
+            data: { status: 'REJECTED' },
         });
     }
 };

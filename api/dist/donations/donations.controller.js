@@ -26,6 +26,12 @@ let DonationsController = class DonationsController {
     findAll() {
         return this.donations.findAll();
     }
+    verify(id) {
+        return this.donations.verify(id);
+    }
+    reject(id) {
+        return this.donations.reject(id);
+    }
 };
 exports.DonationsController = DonationsController;
 __decorate([
@@ -41,6 +47,20 @@ __decorate([
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", void 0)
 ], DonationsController.prototype, "findAll", null);
+__decorate([
+    (0, common_1.Patch)(':id/verify'),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Number]),
+    __metadata("design:returntype", void 0)
+], DonationsController.prototype, "verify", null);
+__decorate([
+    (0, common_1.Patch)(':id/reject'),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Number]),
+    __metadata("design:returntype", void 0)
+], DonationsController.prototype, "reject", null);
 exports.DonationsController = DonationsController = __decorate([
     (0, common_1.Controller)('donations'),
     __metadata("design:paramtypes", [donations_service_1.DonationsService])

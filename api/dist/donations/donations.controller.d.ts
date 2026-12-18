@@ -38,4 +38,31 @@ export declare class DonationsController {
         id: number;
         businessId: number;
     })[]>;
+    verify(id: number): Promise<({
+        offers: {
+            status: import("@prisma/client").$Enums.OfferStatus;
+            id: number;
+            donationId: number;
+            organisationId: number;
+            score: number;
+            sentAt: Date;
+        }[];
+    } & {
+        description: string;
+        portions: number;
+        collectBy: Date;
+        status: import("@prisma/client").$Enums.DonationStatus;
+        createdAt: Date;
+        id: number;
+        businessId: number;
+    }) | null>;
+    reject(id: number): Promise<{
+        description: string;
+        portions: number;
+        collectBy: Date;
+        status: import("@prisma/client").$Enums.DonationStatus;
+        createdAt: Date;
+        id: number;
+        businessId: number;
+    }>;
 }
