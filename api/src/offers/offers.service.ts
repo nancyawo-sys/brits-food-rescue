@@ -1,18 +1,36 @@
 import {
   BadRequestException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { rankOrganisations } from '../matching/matching';
 
+export interface AuthUser {
+  sub: number;
+  role: string;
+}
+
 @Injectable()
 export class OffersService {
   constructor(private prisma: PrismaService) {}
 
-  findAll(organisationId?: number) {
+  async findAll(user: AuthUser, organisationId?: number) {
+    let where = {};
+    if (user.role === 'ORGANISATION') {
+      const org = await this.prisma.organisation.findUnique({
+        where: { userId: user.sub },
+      });
+      if (!org) {
+        throw new NotFoundException('Organisation not found');
+      }
+      where = { organisationId: org.id };
+    } else if (organisationId) {
+      where = { organisationId };
+    }
     return this.prisma.offer.findMany({
-      where: organisationId ? { organisationId } : {},
+      where,
       include: {
         donation: { include: { business: true } },
         organisation: true,
@@ -21,10 +39,20 @@ export class OffersService {
     });
   }
 
-  private async getOffer(id: number, expected: 'PENDING' | 'ACCEPTED') {
-    const offer = await this.prisma.offer.findUnique({ where: { id } });
+  private async getOffer(
+    id: number,
+    expected: 'PENDING' | 'ACCEPTED',
+    userId: number,
+  ) {
+    const offer = await this.prisma.offer.findUnique({
+      where: { id },
+      include: { organisation: true },
+    });
     if (!offer) {
       throw new NotFoundException('Offer not found');
+    }
+    if (offer.organisation.userId !== userId) {
+      throw new ForbiddenException('This offer belongs to another organisation');
     }
     if (offer.status !== expected) {
       throw new BadRequestException(
@@ -41,8 +69,8 @@ export class OffersService {
     });
   }
 
-  async accept(id: number) {
-    const offer = await this.getOffer(id, 'PENDING');
+  async accept(id: number, userId: number) {
+    const offer = await this.getOffer(id, 'PENDING', userId);
     await this.prisma.$transaction([
       this.prisma.offer.update({ where: { id }, data: { status: 'ACCEPTED' } }),
       this.prisma.donation.update({
@@ -53,8 +81,8 @@ export class OffersService {
     return this.donationWithOffers(offer.donationId);
   }
 
-  async decline(id: number) {
-    const offer = await this.getOffer(id, 'PENDING');
+  async decline(id: number, userId: number) {
+    const offer = await this.getOffer(id, 'PENDING', userId);
     const donation = await this.prisma.donation.findUnique({
       where: { id: offer.donationId },
       include: { business: true, offers: true },
@@ -101,8 +129,8 @@ export class OffersService {
     return this.donationWithOffers(donation.id);
   }
 
-  async collect(id: number) {
-    const offer = await this.getOffer(id, 'ACCEPTED');
+  async collect(id: number, userId: number) {
+    const offer = await this.getOffer(id, 'ACCEPTED', userId);
     const donation = await this.prisma.donation.findUnique({
       where: { id: offer.donationId },
     });
