@@ -2,7 +2,7 @@
 
 ## Live services
 
-- **API:** https://brits-food-rescue.onrender.com (Render, free instance, region Ohio)
+- **API: **API (returns the organisations from the database):** https://brits-food-rescue.onrender.com/organisations (Render, free instance, region Ohio)
 - **Database:** PostgreSQL on Neon (free plan, same region)
 - **Prototype:** https://nancyawo-sys.github.io/brits-food-rescue/ (GitHub Pages, static, not connected to the API yet)
 

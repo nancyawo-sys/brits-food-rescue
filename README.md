@@ -8,7 +8,7 @@ Brits Food Rescue AI connects hotels, restaurants and supermarkets in Nairobi wi
 
 ## Links
 
-- **Live API:**https://brits-food-rescue.onrender.com/organisations (try /organisations)
+- **Live API: Live API (returns the organisations from the database): https://brits-food-rescue.onrender.com/organisations
 - **Front-end prototype (static demo):** https://nancyawo-sys.github.io/brits-food-rescue/
 - **System design document:** https://docs.google.com/document/d/1CSjFE4s0biAKvMXb7OvaxAHmv0pbGzapR2sWTX7eBlQ/edit?usp=sharing
 - **Pitch deck:** https://canva.link/89j1ptrwulbvelx
