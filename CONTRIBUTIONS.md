@@ -3,13 +3,18 @@
 ## Nancy Awuor Ouma (sole author)
 
 What I did:
-- Originated the project and its problem story, and chose the SDG focus (SDG 2, with SDG 12 and 13).
-- Defined the users, the donation and safety workflow, and the sustainability and funding approach.
-- Wrote the original pitch speech and directed and reviewed the content of the system design document, including my own reasoning on technology choices and the project status section.
-- Ran and tested the full prototype flow and edited its code.
-- Built the pitch deck in Canva, set up the GitHub repository and published the live prototype.
-- Will build the production platform in the next stage, one step at a time, with guidance.
+- Originated the project and its problem story, and chose the SDG focus (SDG 2, with 12 and 13).
+- Defined the users, the donation and safety workflow, the matching criteria and the funding approach.
+- Wrote the original pitch speech and directed and reviewed the system design document.
+- Built the pitch deck in Canva and set up the GitHub repository and hosting.
+- Set up the accounts and tools (Neon, Render, GitHub), created the NestJS project, entered and ran every command, created the files, and debugged the problems listed in DEPLOYMENT.md.
+- Ran and checked the unit tests, the end-to-end tests and the live-server role tests.
+- Changed the admin password so the live admin account is private.
 
 ## How AI was used
 
-I used an AI assistant (Claude) as a drafting and learning aid. It helped draft document text and the first version of the front-end prototype, and it guides me through the next build stages step by step. I reviewed and edited its output, and I am responsible for the final submission.
+AI assistants (Claude, and ChatGPT for a short review) were used heavily as drafting, coding and learning aids. They drafted most of the design document text, the first front-end prototype, and the backend code, and gave step-by-step instructions that I followed. I reviewed and tested the results, fixed the problems that came up, and I am responsible for the final submission.
+
+## Collaboration note
+
+This was an individual project, so there is no multi-contributor commit history or pull-request review.

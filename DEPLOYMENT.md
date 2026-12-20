@@ -45,7 +45,7 @@ The admin password is changed after seeding with `node set-admin-password.js`, w
 | P1001 Can't reach database server, in migrations and tests | The free Neon database sleeps when idle | Added wake.js, a connection retry in api/src/prisma/prisma.service.ts, and longer test timeouts |
 | Render deploy crashed with JWT_SECRET is missing | The variable had not been saved on the service | Added JWT_SECRET under Environment on Render |
 | Verify route returned 200 with no token | Controllers were not yet protected by the guards | Added the JWT and role guards, then re-tested 401 and 403 |
-| Live request returned 401 Invalid or expired token | A stale token | Logged in again; a fresh token returned the expected 403 |
+| Live request returned 401 Invalid or expired token | Most likely a token issued before the service restarted (not confirmed) | Logged in again; a fresh token returned the expected 403 |
 
 ## Known deployment limits
 
