@@ -2,77 +2,128 @@
 
 *Good food should feed people, not dumping sites.*
 
-Brits Food Rescue AI connects hotels, restaurants and supermarkets in Nairobi with verified organisations that feed vulnerable communities. Businesses post suitable surplus food, a trained verifier checks it is safe, and the system offers it to the best nearby organisation.
+Brits Food Rescue AI connects hotels, restaurants and supermarkets in Nairobi with verified organisations that feed vulnerable communities. A business posts suitable surplus food, a trained verifier checks that it is safe, and the system offers it to the best nearby organisation.
 
 **Author:** Nancy Awuor Ouma
-**Live prototype:** https://nancyawo-sys.github.io/brits-food-rescue/
 
-## Project links
+## Links
 
-- **Live prototype:** https://nancyawo-sys.github.io/brits-food-rescue/
-- **System design document:** [Read the design document](https://docs.google.com/document/d/1CSjFE4s0biAKvMXb7OvaxAHmv0pbGzapR2sWTX7eBlQ/edit?usp=sharing)
-- **Pitch deck:** [View the slides](https://canva.link/89j1ptrwulbvelx)
+- **Live API:** https://brits-food-rescue.onrender.com (try /organisations)
+- **Front-end prototype (static demo):** https://nancyawo-sys.github.io/brits-food-rescue/
+- **System design document:** https://docs.google.com/document/d/1CSjFE4s0biAKvMXb7OvaxAHmv0pbGzapR2sWTX7eBlQ/edit?usp=sharing
+- **Pitch deck:** https://canva.link/89j1ptrwulbvelx
+- **Deployment notes:** DEPLOYMENT.md
+- **Contributions and AI use:** CONTRIBUTIONS.md
 
 ## Project status
 
-This repository currently contains a **clickable front-end prototype** and the project documentation. The working platform has not been built yet.
-
-| Built | Not built yet |
+| Built and working | Not built yet |
 |---|---|
-| Problem, users, workflow and matching rules (design) | Backend and database |
-| Database design | Login and role-based access |
-| Clickable prototype with sample data | SMS notifications |
-| | Automated tests |
-| | Real partner organisations |
+| NestJS backend deployed on Render | SMS notifications (Africa's Talking) |
+| PostgreSQL database on Neon, six tables, created with Prisma migrations | PostGIS distance queries (distance is currently a straight-line calculation from latitude and longitude) |
+| Register and login with JWT tokens | Automatic offer expiry (an offer moves on only when the organisation declines) |
+| Role-based access: business, organisation and admin | React front end connected to the live API |
+| Donation flow: post, verify or reject, offer, accept or decline, collect | Machine learning for surplus prediction |
+| Matching with a score out of 100 | Real partner organisations |
+| Admin verification of organisations | |
+| Unit tests (matching) and end-to-end tests (roles) | |
 
-The organisations and businesses in the prototype are made up for demonstration. They are not real partners.
+The organisations, businesses and accounts in the database are made up for demonstration. They are not real partners.
 
 ## Sustainable Development Goals
 
 - **Main:** SDG 2, Zero Hunger
 - **Supporting:** SDG 12, Responsible Consumption and Production; SDG 13, Climate Action
 
-## Features (prototype)
+## How the flow works
 
-- **Donor view:** post surplus food with quantity, pickup area and collection deadline.
-- **Matching:** each verified organisation gets a score out of 100 from distance, capacity against portions, and transport. When food must go within two hours, distance counts for more. The score breakdown is shown.
-- **Admin view:** a food-safety verifier approves or rejects each donation before any offer is sent, and verifies organisations.
-- **Organisation view:** the matched organisation sees the offer, accepts or declines, and confirms collection. A declined offer moves to the next best match.
-- **Impact view:** portions rescued, successful collections and organisations reached.
+1. A business posts surplus food (description, portions, hours to collect).
+2. An admin (the food-safety verifier) approves or rejects it. Rejected food is never offered to anyone.
+3. On approval, the system ranks the verified organisations and creates an offer for the best match.
+4. The organisation accepts, or declines. A declined offer goes to the next-best organisation. If nobody is left, the donation is marked UNMATCHED.
+5. After pickup, the organisation confirms collection and a collection record is saved.
+
+## How matching works
+
+Each verified organisation gets a score out of 100:
+
+Score = Distance (35) + Capacity fit (30) + Transport (25) + Urgency (10)
+
+If the food must be collected within 2 hours, distance counts for 45 points and the urgency part is dropped. Distance gives no points beyond 15 km. Organisations without transport get partial credit only if they are within 3 km. The weights are starting values, to be tuned with real pilot data. The logic is in api/src/matching/matching.ts.
+
+## API endpoints
+
+Base address: https://brits-food-rescue.onrender.com
+
+| Method and path | Who can call it |
+|---|---|
+| POST /auth/register | Anyone (BUSINESS or ORGANISATION accounts) |
+| POST /auth/login | Anyone |
+| GET /organisations | Anyone |
+| PATCH /organisations/:id/verify | Admin |
+| POST /donations | Business |
+| GET /donations | Admin |
+| PATCH /donations/:id/verify | Admin |
+| PATCH /donations/:id/reject | Admin |
+| GET /offers | Organisation (sees only its own offers) or admin |
+| PATCH /offers/:id/accept | Organisation that owns the offer |
+| PATCH /offers/:id/decline | Organisation that owns the offer |
+| PATCH /offers/:id/collect | Organisation that owns the offer |
+
+Protected routes need the header Authorization: Bearer followed by the token returned by /auth/login. A missing or invalid token gets 401. The wrong role, or someone else's offer, gets 403.
+
+## Demo accounts
+
+These accounts use sample data and all share the password Password123!
+
+- Business: hotel@brits.test
+- Organisations: kibera@brits.test, mathare@brits.test, eastleigh@brits.test, kawangware@brits.test, embakasi@brits.test
+- Admin: admin@brits.test. The admin password is private. Contact the author to try the admin routes.
 
 ## Tech stack
 
-**Prototype (current):** plain HTML, CSS and JavaScript in a single file. Data lives in the page and resets on reload.
+- **Backend:** NestJS with TypeScript
+- **Database:** PostgreSQL on Neon, accessed with Prisma 6
+- **Authentication:** JWT (@nestjs/jwt) and bcryptjs password hashing
+- **Tests:** Jest and Supertest
+- **Hosting:** Render (API), GitHub Pages (prototype)
+- **Planned:** React front end, PostGIS, Africa's Talking SMS, OpenStreetMap with Leaflet
 
-**Planned platform:**
+## Run it locally
 
-| Layer | Technology | Why |
-|---|---|---|
-| Frontend | React | Simple screens that work on phones in the browser |
-| Backend | NestJS (TypeScript) | Modules and built-in role checks for three user types |
-| Database | PostgreSQL with PostGIS | Distance queries to find nearby organisations |
-| ORM | Prisma | Typed queries and one schema file |
-| Notifications | Africa's Talking (SMS) | Many small organisations rely on SMS |
-| Maps | OpenStreetMap with Leaflet | Free |
-| Hosting | Vercel and Render | Low cost for a pilot |
+1. Clone the repository and open the api folder.
+2. Run `npm install`.
+3. Create a file named api/.env with two lines: DATABASE_URL (a PostgreSQL connection string) and JWT_SECRET (a long random string). Never commit this file.
+4. Run `npx prisma migrate deploy` to create the tables.
+5. Run `node prisma/seed.js` to add the demo data.
+6. Run `npm run start:dev`. The API listens on port 3001 unless PORT is set.
 
-## Run the prototype locally
+## Tests
 
-1. Download or clone this repository.
-2. Open `index.html` in a web browser. No installation is needed.
+- Unit tests of the matching logic: run `npx jest src/matching` (5 tests).
+- End-to-end tests of login and roles: set the environment variable ADMIN_NEW_PASSWORD to the admin password, then run `npm run test:e2e` (7 tests including the scaffold test). They run against the real database, so it must be reachable. A free Neon database can be asleep on the first connection, and the helper script `node wake.js` wakes it first.
 
 ## Screenshots
 
-*Add screenshots of the Donor, Admin, Organisation and Impact tabs here.*
+- Live API returning the organisations: docs/api-organisations.png
+- Unit and end-to-end tests passing: docs/tests-passing.png
+- Front-end prototype: docs/prototype.png
+
+## Known limitations
+
+- The free Render instance sleeps after 15 minutes without requests, so the first request afterwards can take 50 seconds or more. The free Neon database can also be asleep, and the API retries the connection a few times at startup.
+- POST /donations trusts the businessId in the request body. It does not yet check that the business belongs to the logged-in user.
+- Input validation is basic, and there is no rate limiting.
+- CORS currently allows any origin.
+- The front-end prototype is static and does not call the live API yet.
 
 ## Roadmap
 
-1. **Backend and database:** NestJS, PostgreSQL, Prisma, login for three roles, React interface.
-2. **Donation management:** posting, safety approval, accept or decline, tracking.
-3. **Matching and notifications:** PostGIS distance matching, SMS through Africa's Talking, offer timeout.
-4. **Testing and deployment:** unit and end-to-end tests, sample-data testing, Nairobi pilot with about three food businesses and five verified organisations.
-
-Future: machine learning to predict surplus, route optimisation, expansion beyond Nairobi.
+1. Connect a React front end to the live API.
+2. Add SMS notifications and offer expiry.
+3. Add PostGIS distance matching.
+4. Pilot in Nairobi with about 3 food businesses and 5 verified organisations.
+5. Machine learning for surplus prediction, then route optimisation and expansion.
 
 ## Sustainability
 
