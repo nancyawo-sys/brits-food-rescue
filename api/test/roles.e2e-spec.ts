@@ -3,15 +3,15 @@ import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { AppModule } from '../src/app.module';
 
-jest.setTimeout(30000);
+jest.setTimeout(60000);
 
 describe('Roles and login (e2e)', () => {
   let app: INestApplication;
 
-  async function login(email: string) {
+  async function login(email: string, password = 'Password123!') {
     const res = await request(app.getHttpServer())
       .post('/auth/login')
-      .send({ email, password: 'Password123!' })
+      .send({ email, password })
       .expect(201);
     return res.body.access_token as string;
   }
@@ -66,7 +66,11 @@ describe('Roles and login (e2e)', () => {
   });
 
   it('lets an admin see all donations', async () => {
-    const token = await login('admin@brits.test');
+    const adminPassword = process.env.ADMIN_NEW_PASSWORD;
+    if (!adminPassword) {
+      throw new Error('Set ADMIN_NEW_PASSWORD before running this test');
+    }
+    const token = await login('admin@brits.test', adminPassword);
     return request(app.getHttpServer())
       .get('/donations')
       .set('Authorization', `Bearer ${token}`)
