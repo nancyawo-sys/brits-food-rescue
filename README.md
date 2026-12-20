@@ -105,9 +105,17 @@ These accounts use sample data and all share the password Password123!
 
 ## Screenshots
 
-- Live API returning the organisations: docs/api-organisations.png
-- Unit and end-to-end tests passing: docs/tests-passing.png
-- Front-end prototype: docs/prototype.png
+**Live API returning the organisations from the database**
+
+![Live API returning the organisations](docs/api-organisations.png)
+
+**Unit and end-to-end tests passing**
+
+![Tests passing](docs/tests-passing.png)
+
+**Front-end prototype, Impact tab after a full donation**
+
+![Front-end prototype](docs/prototype.png)
 
 ## Known limitations
 
