@@ -1,23 +1,55 @@
 # Deployment
 
-## Current: front-end prototype on GitHub Pages
+## Live services
 
-The prototype is a single static file (`index.html`), hosted free with GitHub Pages.
+- **API:** https://brits-food-rescue.onrender.com (Render, free instance, region Ohio)
+- **Database:** PostgreSQL on Neon (free plan, same region)
+- **Prototype:** https://nancyawo-sys.github.io/brits-food-rescue/ (GitHub Pages, static, not connected to the API yet)
 
-1. Create a public GitHub repository named `brits-food-rescue`.
-2. Upload `index.html` and the documentation files.
-3. In the repository, open **Settings > Pages**.
-4. Under **Build and deployment**, set **Source** to *Deploy from a branch*, choose the `main` branch and the `/ (root)` folder, then click **Save**.
-5. After one or two minutes the site is live at `https://[your-github-username].github.io/brits-food-rescue/`.
+## Deploying the API to Render
 
-**Issue resolved:** GitHub Pages needs the page to be named `index.html`. The original file name did not work until it was renamed.
+1. Push the code to GitHub (branch main).
+2. On render.com, choose New, then Web Service, and connect the repository.
+3. Use these settings:
 
-## Not deployed yet
+| Setting | Value |
+|---|---|
+| Root Directory | api |
+| Language | Node |
+| Build Command | npm install --include=dev && npx prisma generate && npm run build |
+| Start Command | node dist/main.js |
+| Instance type | Free |
 
-There is no backend or database to deploy. The planned production setup is:
+4. Under Environment Variables add:
+   - DATABASE_URL: the Neon connection string (no quotes)
+   - JWT_SECRET: a long random string, different from the one used locally
+5. Save. Render builds and deploys. The app listens on the PORT variable that Render provides (see api/src/main.ts).
 
-- **Frontend:** React, built with `npm run build` and hosted on Vercel.
-- **Backend:** NestJS, built with `nest build` and run as `node dist/main.js` on Render.
-- **Database:** PostgreSQL with the PostGIS extension, with migrations applied in production using `npx prisma migrate deploy`.
-- **Build step:** `npx prisma generate` must run before `nest build`.
-- **Configuration:** set the frontend's API URL to the deployed backend, and restrict CORS on the backend to the deployed frontend's address.
+Database tables are created from the migrations in api/prisma/migrations. They were applied to the Neon database from the development machine with `npx prisma migrate dev`. For a fresh database, use `npx prisma migrate deploy`. Demo data comes from `node prisma/seed.js`.
+
+The admin password is changed after seeding with `node set-admin-password.js`, which reads ADMIN_NEW_PASSWORD from the environment, so the live admin account does not use the demo password.
+
+## Deploying the prototype to GitHub Pages
+
+1. Name the file index.html and put it in the repository root.
+2. In the repository, open Settings, then Pages.
+3. Set Source to Deploy from a branch, branch main, folder / (root), and save.
+
+## Problems met and how they were solved
+
+| Problem | Cause | Fix |
+|---|---|---|
+| GitHub Pages showed 404 | The folder had been renamed to index.html instead of the file | Renamed the folder back and the file to index.html |
+| Local server crashed with EADDRINUSE | Port 3000 was used by another program | Moved the app to port 3001 |
+| prisma init created no schema or .env | npm installed an unfinished Prisma 8 release candidate | Installed Prisma 6 (stable) |
+| P1001 Can't reach database server, in migrations and tests | The free Neon database sleeps when idle | Added wake.js, a connection retry in api/src/prisma/prisma.service.ts, and longer test timeouts |
+| Render deploy crashed with JWT_SECRET is missing | The variable had not been saved on the service | Added JWT_SECRET under Environment on Render |
+| Verify route returned 200 with no token | Controllers were not yet protected by the guards | Added the JWT and role guards, then re-tested 401 and 403 |
+| Live request returned 401 Invalid or expired token | A stale token | Logged in again; a fresh token returned the expected 403 |
+
+## Known deployment limits
+
+- The free Render instance sleeps after 15 minutes without requests and can take 50 seconds or more to wake.
+- The free Neon database can be asleep on the first connection. The API retries up to five times at startup.
+- CORS is open to all origins and should be restricted to the front end's address.
+- The React front end is not built yet, so only the API is deployed.
