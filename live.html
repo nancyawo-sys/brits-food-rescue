@@ -42,6 +42,21 @@
   <button class="alt" id="logoutBtn" type="button">Log out</button>
 </div>
 
+<div class="card" id="donationCard" hidden>
+  <h2>Post surplus food (business accounts)</h2>
+  <form id="donationForm">
+    <label for="description">Food description</label>
+    <input id="description" required value="Cooked rice, stew, vegetables">
+    <label for="portions">Portions</label>
+    <input id="portions" type="number" min="1" max="10000" required value="50">
+    <label for="hours">Collect within (hours)</label>
+    <input id="hours" type="number" min="1" max="48" required value="3">
+    <button type="submit">Post donation</button>
+  </form>
+  <p class="muted">After posting, an admin (the food-safety verifier) must approve the food before any organisation is offered it.</p>
+  <ul id="donationList"></ul>
+</div>
+
 <div class="card">
   <h2>Organisations (from the database)</h2>
   <button class="alt" id="loadOrgs" type="button">Show organisations</button>
@@ -75,6 +90,13 @@
     return data;
   }
 
+  function updateScreen() {
+    const signedIn = token !== null;
+    $("loginCard").hidden = signedIn;
+    $("sessionCard").hidden = !signedIn;
+    $("donationCard").hidden = !(signedIn && role === "BUSINESS");
+  }
+
   $("loginForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     showStatus("Signing in... the free server may take up to a minute to wake up.", false);
@@ -87,8 +109,7 @@
       role = data.role;
       $("password").value = "";
       $("who").textContent = "Signed in as " + $("email").value + " (role: " + role + ")";
-      $("loginCard").hidden = true;
-      $("sessionCard").hidden = false;
+      updateScreen();
       showStatus("Login worked. The server accepted your account.", false);
     } catch (error) {
       showStatus("Login failed: " + error.message, true);
@@ -98,9 +119,31 @@
   $("logoutBtn").addEventListener("click", () => {
     token = null;
     role = null;
-    $("sessionCard").hidden = true;
-    $("loginCard").hidden = false;
+    $("donationList").textContent = "";
+    updateScreen();
     showStatus("Signed out.", false);
+  });
+
+  $("donationForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    showStatus("Posting donation...", false);
+    try {
+      const donation = await api("/donations", {
+        method: "POST",
+        body: JSON.stringify({
+          description: $("description").value,
+          portions: Number($("portions").value),
+          hoursToCollect: Number($("hours").value),
+        }),
+      });
+      const item = document.createElement("li");
+      item.textContent = "Donation #" + donation.id + ": " + donation.description + " - " +
+        donation.portions + " portions - status " + donation.status;
+      $("donationList").prepend(item);
+      showStatus("Posted. Donation #" + donation.id + " is waiting for the safety check.", false);
+    } catch (error) {
+      showStatus("Could not post the donation: " + error.message, true);
+    }
   });
 
   $("loadOrgs").addEventListener("click", async () => {
