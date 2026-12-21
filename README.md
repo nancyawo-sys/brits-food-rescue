@@ -8,8 +8,8 @@ Brits Food Rescue AI connects hotels, restaurants and supermarkets in Nairobi wi
 
 ## Links
 
-- **Live API: Live API (returns the organisations from the database): https://brits-food-rescue.onrender.com/organisations
-Live page (login, organisations and posting a donation, calling the live API): https://nancyawo-sys.github.io/brits-food-rescue/live.html
+- **Live API (returns the organisations from the database):** https://brits-food-rescue.onrender.com/organisations
+- **Live page (login, organisations and posting a donation, calling the live API):** https://nancyawo-sys.github.io/brits-food-rescue/live.html
 - **Front-end prototype (static demo):** https://nancyawo-sys.github.io/brits-food-rescue/
 - **System design document:** https://docs.google.com/document/d/1CSjFE4s0biAKvMXb7OvaxAHmv0pbGzapR2sWTX7eBlQ/edit?usp=sharing
 - **Pitch deck:** https://canva.link/89j1ptrwulbvelx
@@ -28,6 +28,7 @@ Live page (login, organisations and posting a donation, calling the live API): h
 | Matching with a score out of 100 | Real partner organisations |
 | Admin verification of organisations | |
 | Unit tests (matching) and end-to-end tests (roles) | |
+| Live page (live.html): login, organisations list and posting a donation through the live API | |
 
 The organisations, businesses and accounts in the database are made up for demonstration. They are not real partners.
 
@@ -87,7 +88,7 @@ These accounts use sample data and all share the password Password123!
 - **Database:** PostgreSQL on Neon, accessed with Prisma 6
 - **Authentication:** JWT (@nestjs/jwt) and bcryptjs password hashing
 - **Tests:** Jest and Supertest
-- **Hosting:** Render (API), GitHub Pages (prototype)
+- **Hosting:** Render (API), GitHub Pages (the static pages: index.html prototype and live.html)
 - **Planned:** React front end, PostGIS, Africa's Talking SMS, OpenStreetMap with Leaflet
 
 ## Run it locally
@@ -102,38 +103,4 @@ These accounts use sample data and all share the password Password123!
 ## Tests
 
 - Unit tests of the matching logic: run `npx jest src/matching` (5 tests).
-- End-to-end tests of login and roles: set the environment variable ADMIN_NEW_PASSWORD to the admin password, then run `npm run test:e2e` (7 tests including the scaffold test). They run against the real database, so it must be reachable. A free Neon database can be asleep on the first connection, and the helper script `node wake.js` wakes it first.
-
-## Screenshots
-
-**Live API returning the organisations from the database**
-
-![Live API returning the organisations](docs/api-organisations.png)
-
-**Unit and end-to-end tests passing**
-
-![Tests passing](docs/tests-passing.png)
-
-**Front-end prototype, Impact tab after a full donation**
-
-![Front-end prototype](docs/prototype.png)
-
-## Known limitations
-
-- The free Render instance sleeps after 15 minutes without requests, so the first request afterwards can take 50 seconds or more. The free Neon database can also be asleep, and the API retries the connection a few times at startup.
-- POST /donations takes the business from the login token, so a business can only post for itself.
-- Input validation is basic, and there is no rate limiting.
-- CORS currently allows any origin.
-- The page live.html calls the live API for login, listing organisations and posting donations. Admin verification, offers and collection are not in the page yet, and the main prototype (index.html) is still static.
-
-## Roadmap
-
-1. Connect a React front end to the live API.
-2. Add SMS notifications and offer expiry.
-3. Add PostGIS distance matching.
-4. Pilot in Nairobi with about 3 food businesses and 5 verified organisations.
-5. Machine learning for surplus prediction, then route optimisation and expansion.
-
-## Sustainability
-
-Beneficiaries never pay for donated food. Income is planned from business subscriptions, corporate social responsibility partnerships and grants.
+- End-to-end tests of login and roles: set the environment variable ADMIN_NEW_PASSWORD to the admin password, then run `npm run test:e2e` (7 tests including the scaffold test). They run against the
