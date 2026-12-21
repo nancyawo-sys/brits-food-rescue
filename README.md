@@ -9,6 +9,7 @@ Brits Food Rescue AI connects hotels, restaurants and supermarkets in Nairobi wi
 ## Links
 
 - **Live API: Live API (returns the organisations from the database): https://brits-food-rescue.onrender.com/organisations
+Live page (login, organisations and posting a donation, calling the live API): https://nancyawo-sys.github.io/brits-food-rescue/live.html
 - **Front-end prototype (static demo):** https://nancyawo-sys.github.io/brits-food-rescue/
 - **System design document:** https://docs.google.com/document/d/1CSjFE4s0biAKvMXb7OvaxAHmv0pbGzapR2sWTX7eBlQ/edit?usp=sharing
 - **Pitch deck:** https://canva.link/89j1ptrwulbvelx
@@ -22,7 +23,7 @@ Brits Food Rescue AI connects hotels, restaurants and supermarkets in Nairobi wi
 | NestJS backend deployed on Render | SMS notifications (Africa's Talking) |
 | PostgreSQL database on Neon, six tables, created with Prisma migrations | PostGIS distance queries (distance is currently a straight-line calculation from latitude and longitude) |
 | Register and login with JWT tokens | Automatic offer expiry (an offer moves on only when the organisation declines) |
-| Role-based access: business, organisation and admin | React front end connected to the live API |
+| Role-based access: business, organisation and admin | Admin, offers and collection screens, and a full React front end (live.html already covers login, organisations and posting) |
 | Donation flow: post, verify or reject, offer, accept or decline, collect | Machine learning for surplus prediction |
 | Matching with a score out of 100 | Real partner organisations |
 | Admin verification of organisations | |
@@ -120,10 +121,10 @@ These accounts use sample data and all share the password Password123!
 ## Known limitations
 
 - The free Render instance sleeps after 15 minutes without requests, so the first request afterwards can take 50 seconds or more. The free Neon database can also be asleep, and the API retries the connection a few times at startup.
-- POST /donations trusts the businessId in the request body. It does not yet check that the business belongs to the logged-in user.
+- POST /donations takes the business from the login token, so a business can only post for itself.
 - Input validation is basic, and there is no rate limiting.
 - CORS currently allows any origin.
-- The front-end prototype is static and does not call the live API yet.
+- The page live.html calls the live API for login, listing organisations and posting donations. Admin verification, offers and collection are not in the page yet, and the main prototype (index.html) is still static.
 
 ## Roadmap
 
