@@ -6,6 +6,7 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import type { CreateDonationBody } from './donations.service';
@@ -21,8 +22,11 @@ export class DonationsController {
 
   @Post()
   @Roles('BUSINESS')
-  create(@Body() body: CreateDonationBody) {
-    return this.donations.create(body);
+  create(
+    @Req() req: { user: { sub: number } },
+    @Body() body: CreateDonationBody,
+  ) {
+    return this.donations.create(req.user.sub, body);
   }
 
   @Get()

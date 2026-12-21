@@ -7,7 +7,6 @@ import { PrismaService } from '../prisma/prisma.service';
 import { rankOrganisations } from '../matching/matching';
 
 export interface CreateDonationBody {
-  businessId: number;
   description: string;
   portions: number;
   hoursToCollect: number;
@@ -17,26 +16,35 @@ export interface CreateDonationBody {
 export class DonationsService {
   constructor(private prisma: PrismaService) {}
 
-  async create(body: CreateDonationBody) {
-    const { businessId, description, portions, hoursToCollect } = body;
+  async create(userId: number, body: CreateDonationBody) {
+    const { description, portions, hoursToCollect } = body;
 
-    if (!businessId || !description || !(portions > 0) || !(hoursToCollect > 0)) {
+    if (
+      typeof description !== 'string' ||
+      !description.trim() ||
+      !Number.isFinite(portions) ||
+      portions <= 0 ||
+      portions > 10000 ||
+      !Number.isFinite(hoursToCollect) ||
+      hoursToCollect <= 0 ||
+      hoursToCollect > 48
+    ) {
       throw new BadRequestException(
-        'businessId, description, portions and hoursToCollect are required',
+        'description, portions (1 to 10000) and hoursToCollect (up to 48) are required',
       );
     }
 
     const business = await this.prisma.business.findUnique({
-      where: { id: businessId },
+      where: { userId },
     });
     if (!business) {
-      throw new NotFoundException('Business not found');
+      throw new NotFoundException('No business profile for this account');
     }
 
     return this.prisma.donation.create({
       data: {
-        businessId,
-        description,
+        businessId: business.id,
+        description: description.trim(),
         portions,
         collectBy: new Date(Date.now() + hoursToCollect * 60 * 60 * 1000),
       },
