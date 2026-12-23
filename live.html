@@ -171,6 +171,16 @@
       showStatus("Could not load organisations: " + error.message, true);
     }
   });
+    $("loadPending").addEventListener("click", async () => {
+    showStatus("Loading donations...", false);
+    try {
+      //       const donations = await api("/donations");
+      const pending = donations.filter((d) => d.status === "AWAITING_CHECK");
+      showStatus("Found " + pending.length + " waiting.", false);
+    } catch (error) {
+      showStatus("Could not load donations: " + error.message, true);
+    }
+  });
 </script>
 </body>
 </html>
