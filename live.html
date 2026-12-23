@@ -164,18 +164,7 @@
         const item = document.createElement("li");
         item.textContent = org.name + " - " + org.address + " - capacity " + org.capacityPortions +
           " - transport " + (org.hasTransport ? "yes" : "no") + " - " + (org.verified ? "verified" : "not verified");
-                const approve = document.createElement("button");
-        approve.textContent = "Approve";
-        approve.addEventListener("click", async () => {
-          try {
-            const result = await api("/donations/" + d.id + "/verify", { method: "PATCH" });
-            showStatus("Donation #" + d.id + " is now " + result.status, false);
-            item.remove();
-          } catch (error) {
-            showStatus("Could not approve: " + error.message, true);
-          }
-        });
-        item.appendChild(approve);
+         
           list.appendChild(item);
       }
       showStatus("Loaded " + orgs.length + " organisations from the live database.", false);
@@ -194,6 +183,18 @@
       for (const d of pending) {
         const item = document.createElement("li");
         item.textContent = "#" + d.id + ": " + d.description + " - " + d.portions + " portions";
+               const approve = document.createElement("button");
+        approve.textContent = "Approve";
+        approve.addEventListener("click", async () => {
+          try {
+            const result = await api("/donations/" + d.id + "/verify", { method: "PATCH" });
+            showStatus("Donation #" + d.id + " is now " + result.status, false);
+            item.remove();
+          } catch (error) {
+            showStatus("Could not approve: " + error.message, true);
+          }
+        });
+        item.appendChild(approve);
         list.appendChild(item);
       }
     } catch (error) {
