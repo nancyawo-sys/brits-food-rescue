@@ -42,6 +42,12 @@
   <button class="alt" id="logoutBtn" type="button">Log out</button>
 </div>
 
+<div class="card" id="adminCard" hidden>
+  <h2>Food-safety checks (admin)</h2>
+  <button type="button" id="loadPending">Show donations waiting</button>
+  <ul id="pendingList"></ul>
+</div>
+
 <div class="card" id="donationCard" hidden>
   <h2>Post surplus food (business accounts)</h2>
   <form id="donationForm">
@@ -95,6 +101,7 @@
     $("loginCard").hidden = signedIn;
     $("sessionCard").hidden = !signedIn;
     $("donationCard").hidden = !(signedIn && role === "BUSINESS");
+    $("adminCard").hidden = !(signedIn && role === "ADMIN");
   }
 
   $("loginForm").addEventListener("submit", async (event) => {
@@ -120,6 +127,7 @@
     token = null;
     role = null;
     $("donationList").textContent = "";
+    $("pendingList").textContent = "";
     updateScreen();
     showStatus("Signed out.", false);
   });
