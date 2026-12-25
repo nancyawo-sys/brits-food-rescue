@@ -69,6 +69,11 @@ export class DonationsService {
     if (donation.status !== 'AWAITING_CHECK') {
       throw new BadRequestException('Donation is not awaiting a safety check');
     }
+    if (donation.collectBy.getTime() <= Date.now()) {
+      throw new BadRequestException(
+        'Collection time has passed. Please reject this donation.',
+      );
+    }
 
     const orgs = await this.prisma.organisation.findMany({
       where: { verified: true },
