@@ -48,7 +48,11 @@
   <button type="button" id="loadPending">Show donations waiting</button>
   <ul id="pendingList"></ul>
 </div>
-
+<div class="card" id="orgCard" hidden>
+  <h2>Food offered to you</h2>
+  <button type="button" id="loadOffers">Show my offers</button>
+  <ul id="offerList"></ul>
+</div>
 <div class="card" id="donationCard" hidden>
   <h2>Post surplus food (business accounts)</h2>
   <form id="donationForm">
@@ -120,6 +124,7 @@
     $("donationCard").hidden = !(signedIn && role === "BUSINESS");
     $("adminCard").hidden = !(signedIn && role === "ADMIN");
   }
+      $("orgCard").hidden = !(signedIn && role === "ORGANISATION");
 
   $("loginForm").addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -145,6 +150,7 @@
     role = null;
     $("donationList").textContent = "";
     $("pendingList").textContent = "";
+        $("offerList").textContent = "";
     updateScreen();
     showStatus("Signed out.", false);
   });
