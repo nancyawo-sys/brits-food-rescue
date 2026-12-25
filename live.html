@@ -16,6 +16,7 @@
   .error { border-left-color: #a8372b; color: #a8372b; }
   .muted { color: #5d6b63; font-size: 14px; }
   li { margin: 6px 0; }
+  li button { margin-left: 8px; }
 </style>
 </head>
 <body>
@@ -164,26 +165,27 @@
         const item = document.createElement("li");
         item.textContent = org.name + " - " + org.address + " - capacity " + org.capacityPortions +
           " - transport " + (org.hasTransport ? "yes" : "no") + " - " + (org.verified ? "verified" : "not verified");
-         
-          list.appendChild(item);
+        list.appendChild(item);
       }
       showStatus("Loaded " + orgs.length + " organisations from the live database.", false);
     } catch (error) {
       showStatus("Could not load organisations: " + error.message, true);
     }
   });
-    $("loadPending").addEventListener("click", async () => {
+
+  $("loadPending").addEventListener("click", async () => {
     showStatus("Loading donations...", false);
     try {
       const donations = await api("/donations");
       const pending = donations.filter((d) => d.status === "AWAITING_CHECK");
       showStatus("Found " + pending.length + " waiting.", false);
-            const list = $("pendingList");
+      const list = $("pendingList");
       list.textContent = "";
       for (const d of pending) {
         const item = document.createElement("li");
         item.textContent = "#" + d.id + ": " + d.description + " - " + d.portions + " portions";
-               const approve = document.createElement("button");
+
+        const approve = document.createElement("button");
         approve.textContent = "Approve";
         approve.addEventListener("click", async () => {
           try {
@@ -195,18 +197,20 @@
           }
         });
         item.appendChild(approve);
-                const approve = document.createElement("button");
-        approve.textContent = "Approve";
-        approve.addEventListener("click", async () => {
+
+        const reject = document.createElement("button");
+        reject.textContent = "Reject";
+        reject.addEventListener("click", async () => {
           try {
-            const result = await api("/donations/" + d.id + "/verify", { method: "PATCH" });
+            const result = await api("/donations/" + d.id + "/reject", { method: "PATCH" });
             showStatus("Donation #" + d.id + " is now " + result.status, false);
             item.remove();
           } catch (error) {
-            showStatus("Could not approve: " + error.message, true);
+            showStatus("Could not reject: " + error.message, true);
           }
         });
-        item.appendChild(approve);
+        item.appendChild(reject);
+
         list.appendChild(item);
       }
     } catch (error) {
