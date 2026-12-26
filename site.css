@@ -1,19 +1,19 @@
-:root { --green: #6B4C9A; --cream: #F4F3F6; --charcoal: #111111; --gold: #205C43; }
-body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.6; background: var(--cream); color: var(--charcoal); }
+:root { --forest: #174733; --lavender: #6B4C9A; --charcoal: #3A3A40; --ivory: #F7F5EF; --sage: #E8EFEA; --pale: #E9E1F2; }
+body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.6; background: var(--ivory); color: var(--charcoal); }
 header, main { max-width: 1040px; margin: auto; padding: 20px; }
 header, nav { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
 header { justify-content: space-between; }
 a { color: var(--charcoal); text-decoration: none; }
 a:hover { opacity: 0.8; }
-.logo { color: var(--green); font-weight: 800; font-size: 1.3rem; }
-h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.15; color: var(--green); }
-h2 { color: var(--green); font-size: 1.8rem; }
+.logo { color: var(--forest); font-weight: 800; font-size: 1.3rem; }
+h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.15; color: var(--charcoal); }
+h2 { color: var(--charcoal); font-size: 1.8rem; }
 section { margin-top: 64px; }
-.button { display: inline-block; padding: 10px 20px; border-radius: 30px; background: var(--green); color: white; }
-.donate { background: var(--gold); color: white; font-weight: 700; }
+.button { display: inline-block; padding: 10px 20px; border-radius: 30px; background: var(--forest); color: white; }
+.donate { background: var(--lavender); color: white; font-weight: 700; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
 .values { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 20px; }
-.box { background: white; padding: 24px; border-radius: 16px; border-top: 5px solid var(--green); }
-footer { margin-top: 64px; padding: 32px 20px; background: var(--charcoal); color: white; text-align: center; }
+.box { background: white; padding: 24px; border-radius: 16px; border-top: 5px solid var(--forest); }
+footer { margin-top: 64px; padding: 32px 20px; background: var(--forest); color: white; text-align: center; }
 input { padding: 12px; font-size: 1rem; width: 100%; max-width: 280px; border: 1px solid #d9dfd3; border-radius: 10px; }
-nav a[aria-current="page"]:not(.donate) { border-bottom: 3px solid var(--gold); font-weight: 700; }
+nav a[aria-current="page"]:not(.donate) { border-bottom: 3px solid var(--lavender); font-weight: 700; }
