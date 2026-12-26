@@ -1,0 +1,17 @@
+:root { --green: #2b6a4c; --cream: #f4f6f0; --charcoal: #1c2a23; --orange: #a8571f; }
+body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.6; background: var(--cream); color: var(--charcoal); }
+header, main { max-width: 1040px; margin: auto; padding: 20px; }
+header, nav { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+header { justify-content: space-between; }
+a { color: var(--charcoal); text-decoration: none; }
+a:hover { opacity: 0.8; }
+.logo { color: var(--green); font-weight: 800; font-size: 1.3rem; }
+h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.15; color: var(--green); }
+h2 { color: var(--green); font-size: 1.8rem; }
+section { margin-top: 64px; }
+.button { display: inline-block; padding: 10px 20px; border-radius: 30px; background: var(--green); color: white; }
+.donate { background: var(--orange); color: white; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.values { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 20px; }
+.box { background: white; padding: 24px; border-radius: 16px; border-top: 5px solid var(--green); }
+footer { margin-top: 64px; padding: 32px 20px; background: var(--charcoal); color: white; text-align: center; }
