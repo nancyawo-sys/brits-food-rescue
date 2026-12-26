@@ -38,6 +38,7 @@
     <input id="amount" type="number" min="1" value="1000" aria-label="Amount in Kenyan shillings">
     <p><a class="button donate" id="interest" href="mailto:britsfoodrescue@gmail.com">Email Us Your Interest</a></p>
     <p>This opens your email app. It is not a payment or a binding pledge. Companies and institutions are welcome to write too.</p>
+      <p>You can also write to <strong>britsfoodrescue@gmail.com</strong>.</p>
   </section>
 
   <section>
@@ -46,9 +47,13 @@
   </section>
 </main>
 <script>
-  document.getElementById("interest").addEventListener("click", function () {
+  const link = document.getElementById("interest");
+  link.target = "_blank";
+  link.addEventListener("click", function () {
     const amount = document.getElementById("amount").value;
-    this.href = "mailto:britsfoodrescue@gmail.com?subject=Interest in supporting Brits&body=I may be interested in supporting with KSh " + amount + ".";
+    const subject = encodeURIComponent("Interest in supporting Brits");
+    const body = encodeURIComponent("I may be interested in supporting with KSh " + amount + ".");
+    this.href = "https://mail.google.com/mail/?view=cm&fs=1&to=britsfoodrescue@gmail.com&su=" + subject + "&body=" + body;
   });
 </script>
   <footer>
