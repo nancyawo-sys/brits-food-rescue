@@ -17,3 +17,7 @@ section { margin-top: 64px; }
 footer { margin-top: 64px; padding: 32px 20px; background: var(--forest); color: white; text-align: center; }
 input { padding: 12px; font-size: 1rem; width: 100%; max-width: 280px; border: 1px solid #d9dfd3; border-radius: 10px; }
 nav a[aria-current="page"]:not(.donate) { border-bottom: 3px solid var(--lavender); font-weight: 700; }
+header { max-width: none; background: var(--forest); padding: 16px max(20px, calc((100% - 1000px) / 2)); }
+header a, header .logo { color: white; }
+header .donate { border: 2px solid white; }
+header nav a[aria-current="page"]:not(.donate) { border-bottom-color: var(--pale); }
