@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Donate | Brits Food Rescue AI</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="home.html">Brits Food Rescue AI</a>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="how.html">How It Works</a>
+      <a href="pilot.html">Our Pilot</a>
+      <a href="involved.html">Get Involved</a>
+      <a href="contact.html">Contact</a>
+      <a class="button donate" href="donate.html">Donate</a>
+    </nav>
+  </header>
+  <main>
+  <h1>Your Support Can Help Rescue More Food.</h1>
+  <p class="box"><strong>Online donations are not yet being accepted.</strong> Please do not send money. You can tell us you are interested in supporting us later.</p>
+
+  <section>
+    <h2>What your support would help build</h2>
+    <div class="grid">
+      <div class="box"><h3>Build</h3><p>The platform, food-safety training and equipment.</p></div>
+      <div class="box"><h3>Pilot</h3><p>Collection, transport and community coordination in Mathare.</p></div>
+      <div class="box"><h3>Grow</h3><p>Reaching more communities, only after the pilot shows what works.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Register your interest</h2>
+    <p>Suggested amounts are optional: KSh 500, 1,000, 2,500 or 5,000. Enter any amount you might consider.</p>
+    <input id="amount" type="number" min="1" value="1000" aria-label="Amount in Kenyan shillings">
+    <p><a class="button donate" id="interest" href="mailto:britsfoodrescue@gmail.com">Email Us Your Interest</a></p>
+    <p>This opens your email app. It is not a payment or a binding pledge. Companies and institutions are welcome to write too.</p>
+  </section>
+
+  <section>
+    <h2>Our commitment to transparency</h2>
+    <p>Once we can accept funds, we aim to keep clear records, use money responsibly, report how it is spent and communicate honestly about progress.</p>
+  </section>
+</main>
+<script>
+  document.getElementById("interest").addEventListener("click", function () {
+    const amount = document.getElementById("amount").value;
+    this.href = "mailto:britsfoodrescue@gmail.com?subject=Interest in supporting Brits&body=I may be interested in supporting with KSh " + amount + ".";
+  });
+</script>
+  <footer>
+    <p><strong>Brits Food Rescue AI</strong><br>Rescuing Food. Restoring Hope. Fighting Hunger.</p>
+    <p>A proposed initiative. Online money donations are not yet being accepted.</p>
+  </footer>
+</body>
+</html>
