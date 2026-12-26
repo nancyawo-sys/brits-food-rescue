@@ -23,3 +23,6 @@ header .donate { border: 2px solid white; }
 header nav a[aria-current="page"]:not(.donate) { border-bottom-color: var(--pale); }
 a { transition: all 0.2s ease; }
 .button:hover { opacity: 1; transform: translateY(-2px); filter: brightness(1.15); }
+.sage, .pale { padding: 8px 24px 24px; border-radius: 16px; }
+.sage { background: var(--sage); }
+.pale { background: var(--pale); }
