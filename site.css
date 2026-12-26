@@ -1,4 +1,4 @@
-:root { --green: #174733; --cream: #F4F3F6; --charcoal: #3A3A40; --gold: #6B4C9A; }
+:root { --green: #6B4C9A; --cream: #F4F3F6; --charcoal: #111111; --gold: #205C43; }
 body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.6; background: var(--cream); color: var(--charcoal); }
 header, main { max-width: 1040px; margin: auto; padding: 20px; }
 header, nav { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
