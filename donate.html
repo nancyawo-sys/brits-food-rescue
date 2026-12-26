@@ -31,7 +31,7 @@
       <p>We are building the foundation for this initiative. Please do not send money at this stage. You can register your interest in supporting our future work.</p>
     </section>
 
-        <section class="sage">
+    <section class="sage">
       <h2>Why this matters</h2>
       <p><strong>Food should nourish people, not end up in dumping sites.</strong></p>
       <p>We aim to help close the gap between surplus edible food and the organisations serving communities experiencing food insecurity.</p>
@@ -71,12 +71,58 @@
     </section>
 
     <section id="register">
-      <h2>Register your interest</h2>
-      <p>Suggested amounts are optional: KSh 500, 1,000, 2,500 or 5,000. Enter any amount you might consider.</p>
-      <input id="amount" type="number" min="1" value="1000" aria-label="Amount in Kenyan shillings">
-      <p><a class="button donate" id="interest" href="mailto:britsfoodrescue@gmail.com">Email Us Your Interest</a></p>
-      <p>This opens Gmail. It is not a payment or a binding pledge. Companies and institutions are welcome to write too.</p>
-      <p>You can also write to <strong>britsfoodrescue@gmail.com</strong>.</p>
+      <h2>Be Part of the Change</h2>
+      <p>Register your interest. This is not a payment, pledge or commitment.</p>
+      <form id="interestForm" class="box">
+        <label for="name">Full name</label>
+        <input id="name" required>
+
+        <label for="email">Email address</label>
+        <input id="email" type="email" required>
+
+        <label for="org">Organisation or company (optional)</label>
+        <input id="org">
+
+        <label for="type">You are</label>
+        <select id="type" required>
+          <option value="">Choose one</option>
+          <option>Individual</option>
+          <option>Business</option>
+          <option>NGO / Community Organisation</option>
+          <option>Corporate / Institution</option>
+          <option>Other</option>
+        </select>
+
+        <label for="support">How would you like to support?</label>
+        <select id="support" required>
+          <option value="">Choose one</option>
+          <option>Future financial contribution</option>
+          <option>Food business partnership</option>
+          <option>Transport and logistics</option>
+          <option>Technology and technical support</option>
+          <option>Community mobilisation</option>
+          <option>Volunteering</option>
+          <option>Other</option>
+        </select>
+
+        <label for="amount">Possible future contribution (optional)</label>
+        <select id="amount">
+          <option>Not sure yet</option>
+          <option>KSh 500</option>
+          <option>KSh 1,000</option>
+          <option>KSh 2,500</option>
+          <option>KSh 5,000</option>
+          <option>Other amount (see my message)</option>
+        </select>
+
+        <label for="message">Message (optional)</label>
+        <textarea id="message" rows="4"></textarea>
+
+        <p>Privacy: we will use your details only to respond about your interest. This website does not store them. Gmail handles the message, and we receive it if you press Send.</p>
+        <button class="button donate" type="submit">Prepare My Email</button>
+        <p id="result" role="status"></p>
+      </form>
+      <p>No Gmail? Write to <strong>britsfoodrescue@gmail.com</strong>.</p>
     </section>
 
     <section>
@@ -90,13 +136,25 @@
     <p>© 2026–2027 Brits Food Rescue AI</p>
   </footer>
   <script>
-    const link = document.getElementById("interest");
-    link.target = "_blank";
-    link.addEventListener("click", function () {
-      const amount = document.getElementById("amount").value;
-      const subject = encodeURIComponent("Interest in supporting Brits");
-      const body = encodeURIComponent("I may be interested in supporting with KSh " + amount + ".");
-      this.href = "https://mail.google.com/mail/?view=cm&fs=1&to=britsfoodrescue@gmail.com&su=" + subject + "&body=" + body;
+    const value = (id) => document.getElementById(id).value.trim();
+
+    document.getElementById("interestForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const message = [
+        "Name: " + value("name"),
+        "Email: " + value("email"),
+        "Organisation: " + value("org"),
+        "I am: " + value("type"),
+        "Support: " + value("support"),
+        "Possible contribution: " + value("amount"),
+        "Message: " + value("message")
+      ].join("\n");
+      const url = "https://mail.google.com/mail/?view=cm&fs=1&to=britsfoodrescue@gmail.com" +
+        "&su=" + encodeURIComponent("Interest in supporting Brits") +
+        "&body=" + encodeURIComponent(message);
+      window.open(url, "_blank", "noopener");
+      document.getElementById("result").textContent =
+        "Your email is not sent yet. Press Send in the Gmail tab.";
     });
   </script>
 </body>
