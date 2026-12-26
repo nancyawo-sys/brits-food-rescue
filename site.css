@@ -21,3 +21,5 @@ header { max-width: none; background: var(--forest); padding: 16px max(20px, cal
 header a, header .logo { color: white; }
 header .donate { border: 2px solid white; }
 header nav a[aria-current="page"]:not(.donate) { border-bottom-color: var(--pale); }
+a { transition: all 0.2s ease; }
+.button:hover { opacity: 1; transform: translateY(-2px); filter: brightness(1.15); }
