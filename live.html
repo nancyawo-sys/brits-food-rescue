@@ -17,10 +17,16 @@
   .muted { color: #5d6b63; font-size: 14px; }
   li { margin: 6px 0; }
   li button { margin-left: 8px; }
+  body { background: #F7F5EF; color: #3A3A40; }
+  h1, h2 { color: #174733; }
+  button { background: #174733; }
+  button.alt { background: #fff; color: #174733; }
+  a { color: #6B4C9A; }
 </style>
 </head>
 <body>
 <h1>Brits Food Rescue AI</h1>
+<p><a href="index.html">← Back to website</a></p>
 <p class="muted">Live version: this page talks to the real API and database. The free server may need up to a minute to wake up on the first request.</p>
 
 <div id="status" class="status" hidden></div>
@@ -73,23 +79,7 @@
   <button class="alt" id="loadOrgs" type="button">Show organisations</button>
   <ul id="orgList"></ul>
 </div>
-<div class="card">
-  <h2>About Brits Food Rescue AI</h2>
-  <p>A proposed initiative founded by Nancy Awuor Ouma, named after her children Britney and Britton. We are preparing a pilot in Dandora, Nairobi.</p>
-  <h3>Our mission</h3>
-  <p>To use technology, trusted partnerships and responsible food-rescue practices to connect surplus edible food with communities experiencing food insecurity.</p>
-  <h3>Our vision</h3>
-  <p>A future where no edible food goes to waste while families go hungry.</p>
-  <h3>Our values</h3>
-  <ul>
-    <li><strong>Food safety:</strong> A trained person, never the AI, decides whether food is safe.</li>
-    <li><strong>Dignity:</strong> No beneficiary pays for rescued food.</li>
-    <li><strong>Fairness:</strong> Food is shared using clear, fair criteria.</li>
-    <li><strong>Transparency:</strong> We report honestly what was offered, collected and delivered.</li>
-    <li><strong>Accountability:</strong> Every handover is recorded.</li>
-  </ul>
-  <p><em>Rescuing Food. Restoring Hope. Fighting Hunger.</em></p>
-</div>
+
 <script>
   const API = "https://brits-food-rescue.onrender.com";
   let token = null;
