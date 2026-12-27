@@ -251,6 +251,21 @@
         item.textContent = d.description + " - " + d.portions + " portions - from " +
           d.business.name + " - collect by " + new Date(d.collectBy).toLocaleString() +
           " - " + offer.status;
+                  if (offer.status === "PENDING") {
+          for (const action of ["accept", "decline"]) {
+            const button = document.createElement("button");
+            button.textContent = action === "accept" ? "Accept" : "Decline";
+            button.addEventListener("click", async () => {
+              try {
+                await api("/offers/" + offer.id + "/" + action, { method: "PATCH" });
+                $("loadOffers").click();
+              } catch (error) {
+                showStatus("Could not " + action + ": " + error.message, true);
+              }
+            });
+            item.appendChild(button);
+          }
+        }
         list.appendChild(item);
       }
       showStatus("Found " + offers.length + " offers.", false);
