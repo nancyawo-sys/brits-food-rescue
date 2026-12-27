@@ -123,8 +123,8 @@
     $("sessionCard").hidden = !signedIn;
     $("donationCard").hidden = !(signedIn && role === "BUSINESS");
     $("adminCard").hidden = !(signedIn && role === "ADMIN");
-  }
-      $("orgCard").hidden = !(signedIn && role === "ORGANISATION");
+    $("orgCard").hidden = !(signedIn && role === "ORGANISATION");
+  } 
 
   $("loginForm").addEventListener("submit", async (event) => {
     event.preventDefault();
