@@ -251,6 +251,21 @@
         item.textContent = d.description + " - " + d.portions + " portions - from " +
           d.business.name + " - collect by " + new Date(d.collectBy).toLocaleString() +
           " - " + offer.status;
+                  if (offer.status === "ACCEPTED" && d.status === "COLLECTED") {
+          item.append(" - COLLECTED");
+        } else if (offer.status === "ACCEPTED") {
+          const collect = document.createElement("button");
+          collect.textContent = "Confirm collection";
+          collect.addEventListener("click", async () => {
+            try {
+              await api("/offers/" + offer.id + "/collect", { method: "PATCH" });
+              $("loadOffers").click();
+            } catch (error) {
+              showStatus("Could not confirm collection: " + error.message, true);
+            }
+          });
+          item.appendChild(collect);
+        }
                   if (offer.status === "PENDING") {
           for (const action of ["accept", "decline"]) {
             const button = document.createElement("button");
