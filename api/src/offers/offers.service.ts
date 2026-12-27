@@ -117,7 +117,7 @@ export class OffersService {
 
     await this.prisma.$transaction(async (tx) => {
       await tx.offer.update({ where: { id }, data: { status: 'DECLINED' } });
-      if (ranked.length === 0) {
+           if (ranked.length === 0 || donation.collectBy.getTime() <= Date.now()) {
         await tx.donation.update({
           where: { id: donation.id },
           data: { status: 'UNMATCHED' },
