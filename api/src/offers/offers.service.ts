@@ -71,6 +71,12 @@ export class OffersService {
 
   async accept(id: number, userId: number) {
     const offer = await this.getOffer(id, 'PENDING', userId);
+        const food = await this.prisma.donation.findUnique({
+      where: { id: offer.donationId },
+    });
+    if (food && food.collectBy.getTime() <= Date.now()) {
+      throw new BadRequestException('Collection time has passed. This food can no longer be accepted.');
+    }
     await this.prisma.$transaction([
       this.prisma.offer.update({ where: { id }, data: { status: 'ACCEPTED' } }),
       this.prisma.donation.update({
