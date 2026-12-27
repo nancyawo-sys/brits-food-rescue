@@ -10,7 +10,8 @@ Brits Food Rescue AI connects hotels, restaurants and supermarkets in Nairobi wi
 
 - **Live API (returns the organisations from the database):** https://brits-food-rescue.onrender.com/organisations
 - **Live page (login, organisations and posting a donation, calling the live API):** https://nancyawo-sys.github.io/brits-food-rescue/live.html
-- **Front-end prototype (static demo):** https://nancyawo-sys.github.io/brits-food-rescue/
+- **Website:** https://nancyawo-sys.github.io/brits-food-rescue/
+- **Front-end prototype (static demo):** https://nancyawo-sys.github.io/brits-food-rescue/prototype.html
 - **System design document:** https://docs.google.com/document/d/1CSjFE4s0biAKvMXb7OvaxAHmv0pbGzapR2sWTX7eBlQ/edit?usp=sharing
 - **Pitch deck:** https://canva.link/89j1ptrwulbvelx
 - **Deployment notes:** DEPLOYMENT.md
@@ -88,7 +89,7 @@ These accounts use sample data and all share the password Password123!
 - **Database:** PostgreSQL on Neon, accessed with Prisma 6
 - **Authentication:** JWT (@nestjs/jwt) and bcryptjs password hashing
 - **Tests:** Jest and Supertest
-- **Hosting:** Render (API), GitHub Pages (the static pages: index.html prototype and live.html)
+- **Hosting:** Render (API), GitHub Pages (the static website, prototype.html and live.html)
 - **Planned:** React front end, PostGIS, Africa's Talking SMS, OpenStreetMap with Leaflet
 
 ## Run it locally
