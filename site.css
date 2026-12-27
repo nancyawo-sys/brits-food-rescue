@@ -29,3 +29,5 @@ a { transition: all 0.2s ease; }
 label { display: block; font-weight: 700; margin: 14px 0 4px; }
 input, select, textarea { display: block; box-sizing: border-box; width: 100%; max-width: 480px; padding: 12px; font: inherit; border: 1px solid #d9dfd3; border-radius: 10px; background: white; color: var(--charcoal); }
 button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; margin-top: 8px; }
+details { background: white; border-radius: 10px; padding: 14px 18px; margin-top: 10px; }
+summary { font-weight: 700; cursor: pointer; }
