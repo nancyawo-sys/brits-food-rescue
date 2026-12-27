@@ -239,6 +239,25 @@
       showStatus("Could not load donations: " + error.message, true);
     }
   });
+  $("loadOffers").addEventListener("click", async () => {
+    showStatus("Loading your offers...", false);
+    try {
+      const offers = await api("/offers");
+      const list = $("offerList");
+      list.textContent = "";
+      for (const offer of offers) {
+        const item = document.createElement("li");
+        const d = offer.donation;
+        item.textContent = d.description + " - " + d.portions + " portions - from " +
+          d.business.name + " - collect by " + new Date(d.collectBy).toLocaleString() +
+          " - " + offer.status;
+        list.appendChild(item);
+      }
+      showStatus("Found " + offers.length + " offers.", false);
+    } catch (error) {
+      showStatus("Could not load offers: " + error.message, true);
+    }
+  });
 </script>
 </body>
 </html>
