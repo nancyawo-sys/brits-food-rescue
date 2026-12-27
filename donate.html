@@ -105,15 +105,17 @@
           <option>Other</option>
         </select>
 
-        <label for="amount">Possible future contribution (optional)</label>
-        <select id="amount">
-          <option>Not sure yet</option>
-          <option>KSh 500</option>
-          <option>KSh 1,000</option>
-          <option>KSh 2,500</option>
-          <option>KSh 5,000</option>
-          <option>Other amount (see my message)</option>
+                <label for="currency">Currency</label>
+        <select id="currency">
+          <option value="KSh">Kenyan shillings (KSh)</option>
+          <option value="USD">US dollars (USD)</option>
+          <option value="EUR">Euros (EUR)</option>
+          <option value="GBP">British pounds (GBP)</option>
+          <option value="NGN">Nigerian naira (NGN)</option>
         </select>
+
+        <label for="amount">Possible future contribution (optional)</label>
+        <select id="amount"></select>
 
         <label for="message">Message (optional)</label>
         <textarea id="message" rows="4"></textarea>
@@ -164,6 +166,27 @@
   </footer>
   <script>
     const value = (id) => document.getElementById(id).value.trim();
+        const amounts = {
+      KSh: [500, 1000, 2500, 5000],
+      USD: [10, 20, 50, 100],
+      EUR: [10, 20, 50, 100],
+      GBP: [10, 20, 50, 100],
+      NGN: [5000, 10000, 25000, 50000]
+    };
+
+    function showAmounts() {
+      const code = value("currency");
+      const list = document.getElementById("amount");
+      list.textContent = "";
+      list.add(new Option("Not sure yet"));
+      for (const n of amounts[code]) {
+        list.add(new Option(code + " " + n.toLocaleString("en")));
+      }
+      list.add(new Option("Other amount (see my message)"));
+    }
+
+    document.getElementById("currency").addEventListener("change", showAmounts);
+    showAmounts();
 
     document.getElementById("interestForm").addEventListener("submit", function (event) {
       event.preventDefault();
