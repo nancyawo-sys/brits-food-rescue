@@ -68,6 +68,12 @@
     <input id="portions" type="number" min="1" max="10000" required value="50">
     <label for="hours">Collect within (hours)</label>
     <input id="hours" type="number" min="1" max="48" required value="3">
+        <label for="preparedAt">When was it prepared? (optional)</label>
+    <input id="preparedAt" type="datetime-local">
+    <label for="storage">How is it stored? (optional)</label>
+    <input id="storage" placeholder="e.g. covered and refrigerated">
+    <label for="allergens">Allergens (optional)</label>
+    <input id="allergens" placeholder="e.g. peanuts, milk, wheat">
     <button type="submit">Post donation</button>
   </form>
   <p class="muted">After posting, an admin (the food-safety verifier) must approve the food before any organisation is offered it.</p>
@@ -156,6 +162,9 @@
           description: $("description").value,
           portions: Number($("portions").value),
           hoursToCollect: Number($("hours").value),
+                    preparedAt: $("preparedAt").value ? new Date($("preparedAt").value).toISOString() : undefined,
+          storage: $("storage").value,
+          allergens: $("allergens").value,
         }),
       });
       const item = document.createElement("li");
@@ -197,6 +206,11 @@
       for (const d of pending) {
         const item = document.createElement("li");
         item.textContent = "#" + d.id + ": " + d.description + " - " + d.portions + " portions";
+                item.append(
+          " | Prepared: " + (d.preparedAt ? new Date(d.preparedAt).toLocaleString() : "not given") +
+          " | Storage: " + (d.storage || "not given") +
+          " | Allergens: " + (d.allergens || "not given") + " "
+        );
 
         const approve = document.createElement("button");
         approve.textContent = "Approve";
