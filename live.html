@@ -53,6 +53,8 @@
   <h2>Food-safety checks (admin)</h2>
   <button type="button" id="loadPending">Show donations waiting</button>
   <ul id="pendingList"></ul>
+    <button type="button" class="alt" id="loadUnverified">Show organisations to verify</button>
+  <ul id="unverifiedList"></ul>
 </div>
 <div class="card" id="orgCard" hidden>
   <h2>Food offered to you</h2>
@@ -313,6 +315,34 @@
       showStatus("You have " + mine.length + " donations.", false);
     } catch (error) {
       showStatus("Could not load your donations: " + error.message, true);
+    }
+  });
+  $("loadUnverified").addEventListener("click", async () => {
+    try {
+      const orgs = await api("/organisations");
+      const waiting = orgs.filter((o) => !o.verified);
+      const list = $("unverifiedList");
+      list.textContent = "";
+      for (const org of waiting) {
+        const item = document.createElement("li");
+        item.textContent = org.name + " - " + org.address + " ";
+        const button = document.createElement("button");
+        button.textContent = "Verify";
+        button.addEventListener("click", async () => {
+          try {
+            await api("/organisations/" + org.id + "/verify", { method: "PATCH" });
+            item.remove();
+            showStatus(org.name + " is now verified.", false);
+          } catch (error) {
+            showStatus("Could not verify: " + error.message, true);
+          }
+        });
+        item.appendChild(button);
+        list.appendChild(item);
+      }
+      showStatus(waiting.length + " organisations waiting to be verified.", false);
+    } catch (error) {
+      showStatus("Could not load organisations: " + error.message, true);
     }
   });
 </script>
