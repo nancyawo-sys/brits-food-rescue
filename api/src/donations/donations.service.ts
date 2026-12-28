@@ -10,6 +10,9 @@ export interface CreateDonationBody {
   description: string;
   portions: number;
   hoursToCollect: number;
+    preparedAt?: string;
+  storage?: string;
+  allergens?: string;
 }
 
 @Injectable()
@@ -41,11 +44,20 @@ export class DonationsService {
       throw new NotFoundException('No business profile for this account');
     }
 
+        const preparedAt = body.preparedAt ? new Date(body.preparedAt) : null;
+    if (preparedAt && !(preparedAt.getTime() <= Date.now())) {
+      throw new BadRequestException('Preparation time must be a valid time in the past');
+    }
+    const clean = (text: unknown) =>
+      typeof text === 'string' ? text.trim() || null : null;
     return this.prisma.donation.create({
       data: {
         businessId: business.id,
         description: description.trim(),
         portions,
+                preparedAt,
+        storage: clean(body.storage),
+        allergens: clean(body.allergens),
         collectBy: new Date(Date.now() + hoursToCollect * 60 * 60 * 1000),
       },
     });

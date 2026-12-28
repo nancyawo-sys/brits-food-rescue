@@ -72,6 +72,9 @@ model Donation {
   business    Business       @relation(fields: [businessId], references: [id])
   description String
   portions    Int
+  preparedAt  DateTime?
+  storage     String?
+  allergens   String?
   collectBy   DateTime
   status      DonationStatus @default(AWAITING_CHECK)
   createdAt   DateTime       @default(now())
