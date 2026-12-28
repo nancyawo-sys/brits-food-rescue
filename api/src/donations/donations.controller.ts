@@ -29,6 +29,11 @@ export class DonationsController {
     return this.donations.create(req.user.sub, body);
   }
 
+    @Get('mine')
+  @Roles('BUSINESS')
+  findMine(@Req() req: { user: { sub: number } }) {
+    return this.donations.findMine(req.user.sub);
+  }
   @Get()
   @Roles('ADMIN')
   findAll() {

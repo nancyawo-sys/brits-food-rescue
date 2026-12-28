@@ -51,6 +51,18 @@ export class DonationsService {
     });
   }
 
+    async findMine(userId: number) {
+    const business = await this.prisma.business.findUnique({
+      where: { userId },
+    });
+    if (!business) {
+      throw new NotFoundException('No business profile for this account');
+    }
+    return this.prisma.donation.findMany({
+      where: { businessId: business.id },
+      orderBy: { id: 'desc' },
+    });
+  }
   findAll() {
     return this.prisma.donation.findMany({
       include: { business: true, offers: true },
