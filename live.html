@@ -256,7 +256,12 @@
         item.textContent = d.description + " - " + d.portions + " portions - from " +
           d.business.name + " - collect by " + new Date(d.collectBy).toLocaleString() +
           " - " + offer.status;
-                  if (offer.status === "ACCEPTED" && d.status === "COLLECTED") {
+                  item.append(
+          " | Prepared: " + (d.preparedAt ? new Date(d.preparedAt).toLocaleString() : "not given") +
+          " | Storage: " + (d.storage || "not given") +
+          " | Allergens: " + (d.allergens || "not given") + " "
+        );
+          if (offer.status === "ACCEPTED" && d.status === "COLLECTED") {
           item.append(" - COLLECTED");
         } else if (offer.status === "ACCEPTED") {
           const collect = document.createElement("button");
