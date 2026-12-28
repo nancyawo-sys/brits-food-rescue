@@ -31,6 +31,6 @@ input, select, textarea { display: block; box-sizing: border-box; width: 100%; m
 button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; margin-top: 8px; }
 details { background: white; border-radius: 10px; padding: 14px 18px; margin-top: 10px; }
 summary { font-weight: 700; cursor: pointer; }
-.photo { margin: 32px auto; max-width: 480px; text-align: center; }
+.photo { margin: 32px 0; max-width: 480px; }
 .photo img { width: 100%; height: auto; border-radius: 16px; }
 .photo figcaption { font-size: 0.85rem; }
