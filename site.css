@@ -34,3 +34,4 @@ summary { font-weight: 700; cursor: pointer; }
 .photo { margin: 32px 0; max-width: 480px; }
 .photo img { width: 100%; height: auto; border-radius: 16px; }
 .photo figcaption { font-size: 0.85rem; }
+.wa { position: fixed; right: 20px; bottom: 20px; z-index: 20; padding: 12px 20px; border-radius: 30px; background: #0f7a43; color: white; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
