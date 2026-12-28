@@ -71,6 +71,7 @@
     <button type="submit">Post donation</button>
   </form>
   <p class="muted">After posting, an admin (the food-safety verifier) must approve the food before any organisation is offered it.</p>
+    <button type="button" class="alt" id="loadMine">Show my donations</button>
   <ul id="donationList"></ul>
 </div>
 
@@ -276,6 +277,23 @@
       showStatus("Found " + offers.length + " offers.", false);
     } catch (error) {
       showStatus("Could not load offers: " + error.message, true);
+    }
+  });
+  $("loadMine").addEventListener("click", async () => {
+    showStatus("Loading your donations...", false);
+    try {
+      const mine = await api("/donations/mine");
+      const list = $("donationList");
+      list.textContent = "";
+      for (const d of mine) {
+        const item = document.createElement("li");
+        item.textContent = "#" + d.id + ": " + d.description + " - " + d.portions +
+          " portions - " + d.status.replaceAll("_", " ");
+        list.appendChild(item);
+      }
+      showStatus("You have " + mine.length + " donations.", false);
+    } catch (error) {
+      showStatus("Could not load your donations: " + error.message, true);
     }
   });
 </script>
