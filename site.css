@@ -35,3 +35,17 @@ summary { font-weight: 700; cursor: pointer; }
 .photo img { width: 100%; height: auto; border-radius: 16px; }
 .photo figcaption { font-size: 0.85rem; }
 .wa { position: fixed; right: 20px; bottom: 20px; z-index: 20; padding: 12px 20px; border-radius: 30px; background: #0f7a43; color: white; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
+.banner { margin: 0; text-align: center; }
+.banner img { display: block; width: 100%; height: auto; }
+.banner figcaption { font-size: 0.8rem; padding: 4px; }
+header { flex-direction: column; gap: 12px; }
+header nav { justify-content: center; }
+.brand { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.brand img { width: 150px; max-width: 45vw; height: auto; background: white; border-radius: 14px; padding: 8px; }
+.brand strong { font-size: 1.4rem; margin-top: 8px; }
+.brand span { font-size: 0.85rem; color: var(--pale); }
+.brand img { width: 210px; max-width: 55vw; }
+.brand strong { font-size: 1.2rem; }
+.footer-logo { width: 110px; height: auto; background: white; border-radius: 12px; padding: 6px; }
+.brand:hover { opacity: 1; }
+footer { padding-bottom: 90px; }
