@@ -24,12 +24,12 @@ Brits Food Rescue AI connects hotels, restaurants and supermarkets in Nairobi wi
 | NestJS backend deployed on Render | SMS notifications (Africa's Talking) |
 | PostgreSQL database on Neon, six tables, created with Prisma migrations | PostGIS distance queries (distance is currently a straight-line calculation from latitude and longitude) |
 | Register and login with JWT tokens | Automatic offer expiry (an offer moves on only when the organisation declines) |
-| Role-based access: business, organisation and admin | Admin, offers and collection screens, and a full React front end (live.html already covers login, organisations and posting) |
+| Role-based access: business, organisation and admin | Admin reports and a full React front end |
 | Donation flow: post, verify or reject, offer, accept or decline, collect | Machine learning for surplus prediction |
 | Matching with a score out of 100 | Real partner organisations |
 | Admin verification of organisations | |
 | Unit tests (matching) and end-to-end tests (roles) | |
-| Live page (live.html): login, organisations list and posting a donation through the live API | |
+| Live page (live.html): posting, approval, offers, accept or decline, collection and organisation verification | |
 
 The organisations, businesses and accounts in the database are made up for demonstration. They are not real partners.
 
