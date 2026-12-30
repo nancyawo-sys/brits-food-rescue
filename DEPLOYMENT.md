@@ -7,11 +7,11 @@
 - **Live page:** https://nancyawo-sys.github.io/brits-food-rescue/live.html (calls the live API)
 - **Prototype:** https://nancyawo-sys.github.io/brits-food-rescue/prototype.html (static demo, not connected to the API)
 
-## Deploying the website to GitHub Pages
+## Deploying the API to Render
 
-1. Keep the pages, including index.html and site.css, in the repository root, and pictures in the images folder.
-2. In the repository, open Settings, then Pages.
-3. Set Source to Deploy from a branch, branch main, folder / (root), and save.
+1. Push the code to GitHub (branch main).
+2. On render.com, choose New, then Web Service, and connect the repository.
+3. Use these settings:
 
 | Setting | Value |
 |---|---|
@@ -30,12 +30,11 @@ Database tables are created from the migrations in api/prisma/migrations. They w
 
 The admin password is changed after seeding with `node set-admin-password.js`, which reads ADMIN_NEW_PASSWORD from the environment, so the live admin account does not use the demo password.
 
-## Deploying the prototype to GitHub Pages
+## Deploying the website to GitHub Pages
 
-1. Name the file index.html and put it in the repository root.
+1. Keep the pages, including index.html and site.css, in the repository root, and pictures in the images folder.
 2. In the repository, open Settings, then Pages.
 3. Set Source to Deploy from a branch, branch main, folder / (root), and save.
-
 ## Problems met and how they were solved
 
 | Problem | Cause | Fix |
@@ -53,4 +52,4 @@ The admin password is changed after seeding with `node set-admin-password.js`, w
 - The free Render instance sleeps after 15 minutes without requests and can take 50 seconds or more to wake.
 - The free Neon database can be asleep on the first connection. The API retries up to five times at startup.
 - CORS is open to all origins and should be restricted to the front end's address.
-- The React front end is not built yet, so only the API is deployed.
+- The React front end is not built yet. The website, live page and prototype are static pages on GitHub Pages.
