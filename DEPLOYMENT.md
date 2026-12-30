@@ -2,15 +2,16 @@
 
 ## Live services
 
-- **API: **API (returns the organisations from the database):** https://brits-food-rescue.onrender.com/organisations (Render, free instance, region Ohio)
-- **Database:** PostgreSQL on Neon (free plan, same region)
-- **Prototype:** https://nancyawo-sys.github.io/brits-food-rescue/ (GitHub Pages, static, not connected to the API yet)
+- **API:** https://brits-food-rescue.onrender.com/organisations (Render, free instance, region Ohio; returns organisations from the database)
+- **Website:** https://nancyawo-sys.github.io/brits-food-rescue/ (GitHub Pages, static)
+- **Live page:** https://nancyawo-sys.github.io/brits-food-rescue/live.html (calls the live API)
+- **Prototype:** https://nancyawo-sys.github.io/brits-food-rescue/prototype.html (static demo, not connected to the API)
 
-## Deploying the API to Render
+## Deploying the website to GitHub Pages
 
-1. Push the code to GitHub (branch main).
-2. On render.com, choose New, then Web Service, and connect the repository.
-3. Use these settings:
+1. Keep the pages, including index.html and site.css, in the repository root, and pictures in the images folder.
+2. In the repository, open Settings, then Pages.
+3. Set Source to Deploy from a branch, branch main, folder / (root), and save.
 
 | Setting | Value |
 |---|---|
